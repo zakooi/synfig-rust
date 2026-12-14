@@ -3,7 +3,7 @@
 //! local (không cần TLS).
 
 use std::io::{Read, Write};
-use std::net::{SocketAddr, TcpStream};
+use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::time::Duration;
 
 pub struct Ollama {
@@ -39,7 +39,12 @@ impl Ollama {
             json_str(&self.model),
             json_str(prompt)
         );
-        let mut s = TcpStream::connect_timeout((host.as_str(), port), Duration::from_secs(10))
+        let addr = (host.as_str(), port)
+            .to_socket_addrs()
+            .map_err(|e| format!("không phân giải được host {}: {e}", host))?
+            .next()
+            .ok_or_else(|| format!("không tìm được địa chỉ cho {}:{}", host, port))?;
+        let mut s = TcpStream::connect_timeout(&addr, Duration::from_secs(10))
             .map_err(|e| format!("không kết nối được tới {}: {e}", self.url))?;
         s.set_read_timeout(Some(self.timeout)).map_err(|e| e.to_string())?;
         s.set_write_timeout(Some(self.timeout)).map_err(|e| e.to_string())?;

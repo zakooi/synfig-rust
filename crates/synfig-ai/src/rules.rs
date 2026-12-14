@@ -137,38 +137,33 @@ pub fn generate(prompt: &str, spec: &Spec) -> (String, Vec<String>) {
     }
     if sea {
         notes.push("thêm sóng biển (animate points)".into());
-        let waves = |y0: f64, color: &str| -> String {
+        let waves = |y0: f64, phase: f64| -> String {
             let mut s = String::new();
-            for i in 0..=16 {
-                let x = w * i as f64 / 16.0;
-                let y = y0 + (x * 0.02).sin() * 6.0;
-                if i > 0 {
+            for k in 0..=16 {
+                let x = w * k as f64 / 16.0;
+                let y = y0 + ((x * 0.02) + phase).sin() * 6.0;
+                if k > 0 {
                     s.push(' ');
                 }
                 s.push_str(&format!("{},{}", f(x), f(y)));
             }
-            let _ = color;
             s
         };
-        for (i, y0) in [(0.72, h * 0.62), (1.0, h * 0.68), (2.0, h * 0.74)].iter().enumerate() {
+        for (i, y0) in [h * 0.62, h * 0.68, h * 0.74].iter().enumerate() {
             let name = format!("wave{}", i + 1);
             dsl.push_str(&format!(
                 "layer poly {} points=\"{}\" stroke=#4aa3b0 width=3\n",
                 name,
-                waves(*y0, "#4aa3b0")
+                waves(*y0, 0.0)
             ));
             // gợn sóng: đổi pha theo thời gian
             for (t, phase) in [(d / 2.0, 1.5), (d, 3.0)] {
-                let mut s = String::new();
-                for k in 0..=16 {
-                    let x = w * k as f64 / 16.0;
-                    let y = y0 + ((x * 0.02) + phase).sin() * 6.0;
-                    if k > 0 {
-                        s.push(' ');
-                    }
-                    s.push_str(&format!("{},{}", f(x), f(y)));
-                }
-                dsl.push_str(&format!("wp {}.points {} \"{}\" linear\n", name, f(t), s));
+                dsl.push_str(&format!(
+                    "wp {}.points {} \"{}\" linear\n",
+                    name,
+                    f(t),
+                    waves(*y0, phase)
+                ));
             }
             object_count += 1;
         }

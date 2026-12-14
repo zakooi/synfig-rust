@@ -20,15 +20,11 @@ jobs:
         id: test
         shell: bash
         run: |
-          set +e
-          set +o pipefail
           cargo test --workspace 2>&1 | tee ci-errors.log
-          code=${PIPESTATUS[0]}
-          echo "exit=${code}" >> "$GITHUB_OUTPUT"
-          echo "cargo_exit=${code}"
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
       - name: Đẩy log lỗi về repo nếu compile thất bại
-        if: steps.test.outputs.exit != '0'
+        if: failure()
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -38,11 +34,9 @@ jobs:
           git push origin HEAD:main
 
       - name: Build release
-        if: steps.test.outputs.exit == '0'
         run: cargo build --release --workspace
 
       - name: Render demo (giảm tải — chạy trên cloud, không cần build ở máy)
-        if: steps.test.outputs.exit == '0'
         run: |
           mkdir -p demo/starry demo/bounce demo/ai
           ./target/release/synfig-cli render examples/starry-night.synfi --out demo/starry --html
@@ -50,7 +44,6 @@ jobs:
           ./target/release/synfig-cli ai "đêm đầy sao với 7 ngôi sao lấp lánh và mặt trăng" --out demo/ai --no-llm
 
       - name: Upload khung hình demo
-        if: steps.test.outputs.exit == '0'
         uses: actions/upload-artifact@v4
         with:
           name: demo-svg-frames
