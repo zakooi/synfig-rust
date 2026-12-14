@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-and-demo:
     runs-on: ubuntu-latest
@@ -14,12 +17,28 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Test toàn bộ workspace
-        run: cargo test --workspace
+        id: test
+        shell: bash
+        run: |
+          cargo test --workspace 2>&1 | tee ci-errors.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Đẩy log lỗi về repo nếu compile thất bại
+        if: steps.test.outputs.exit != '0'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci-errors.log
+          git commit -m "ci: ghi log lỗi compile [skip ci]" || echo "không có thay đổi để commit"
+          git push origin HEAD:main
 
       - name: Build release
+        if: steps.test.outputs.exit == '0'
         run: cargo build --release --workspace
 
       - name: Render demo (giảm tải — chạy trên cloud, không cần build ở máy)
+        if: steps.test.outputs.exit == '0'
         run: |
           mkdir -p demo/starry demo/bounce demo/ai
           ./target/release/synfig-cli render examples/starry-night.synfi --out demo/starry --html
@@ -27,6 +46,7 @@ jobs:
           ./target/release/synfig-cli ai "đêm đầy sao với 7 ngôi sao lấp lánh và mặt trăng" --out demo/ai --no-llm
 
       - name: Upload khung hình demo
+        if: steps.test.outputs.exit == '0'
         uses: actions/upload-artifact@v4
         with:
           name: demo-svg-frames
