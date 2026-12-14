@@ -3,8 +3,7 @@
 **Bản Rust lấy cảm hứng từ [Synfig Studio](https://github.com/synfig/synfig), tích hợp AI.**
 Mã nguồn mở, GPL-3.0, **0 dependency** — chỉ dùng thư viện chuẩn của Rust.
 
-[![CI](https://github.com/OWNER/synfig-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/synfig-rs/actions/workflows/ci.yml)
-*(sau khi push, thay `OWNER` bằng tên tài khoản GitHub của bạn)*
+[![CI](https://github.com/zakooi/synfig-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/zakooi/synfig-rust/actions/workflows/ci.yml)
 
 ## Tại sao dự án này?
 
@@ -90,11 +89,13 @@ Buộc offline bằng `--no-llm`.
 
 ## Kết nối GitHub
 
+Kho mã nguồn chính: <https://github.com/zakooi/synfig-rust>
+
 ```bash
-# 1) tạo repo TRỐNG trên github.com (không kèm README), ví dụ: <user>/synfig-rs
-git remote add origin https://github.com/<user>/synfig-rs.git
-git branch -M main
-git push -u origin main
+# clone và build (hoặc để GitHub Actions build giúp — xem tab Actions)
+git clone git@github.com:zakooi/synfig-rust.git
+cd synfig-rust
+cargo build --release --workspace
 ```
 
 Sau khi push, GitHub Actions sẽ tự build/test/render (tab Actions) — không cần
