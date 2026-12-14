@@ -1,0 +1,59 @@
+# Đêm đầy sao — bản tái tạo tối giản bằng synfig-rs
+# Tưởng nhớ Van Gogh và Synfig Studio (mô hình waypoint + layer)
+canvas 1280 720
+fps 30
+duration 8
+bg gradient #0a1130 #2c5587 0
+# dải sáng chân trời
+layer rect glow x=0 y=500 w=1280 h=120 fill=#5d8fbe opacity=0.35
+# đồi núi
+layer poly hills_far points="0,560 200,520 420,540 640,500 860,545 1080,510 1280,535" stroke=#223c66 width=6 fill=#223c66
+layer poly hills_near points="0,620 260,560 520,600 780,560 1040,610 1280,570" stroke=#16294d width=8 fill=#16294d
+# ngôi làng
+layer rect house1 x=700 y=560 w=90 h=70 fill=#0e1a3a
+layer rect house2 x=820 y=570 w=70 h=60 fill=#101e42
+layer rect house3 x=920 y=555 w=110 h=75 fill=#0c1734
+layer rect window1 x=730 y=585 w=14 h=18 fill=#ffd166
+layer rect window2 x=850 y=590 w=12 h=16 fill=#ffd166
+layer rect window3 x=960 y=580 w=14 h=18 fill=#ffd166
+# tháp chuông
+layer rect tower x=1000 y=470 w=26 h=160 fill=#0c1734
+layer poly spire points="1000,470 1013,420 1026,470" stroke=#0c1734 width=4 fill=#0c1734
+# cây bách
+layer poly cypress points="230,720 250,540 260,380 245,260 235,180 215,120 205,260 195,380 210,540 200,720" stroke=#0a1a2a width=6 fill=#0a1a2a
+# mặt trăng
+layer circle moon_halo cx=1060 cy=140 r=95 fill=#ffd75e opacity=0.15
+layer circle moon cx=1060 cy=140 r=55 fill=#ffd75e
+# sao Kim lớn — xoay tròn
+layer star venus cx=760 cy=200 outer=34 inner=0.45 points=5 fill=#fff6d5
+# các vì sao lấp lánh
+layer star s1 cx=380 cy=150 outer=16 inner=0.5 points=5 fill=#ffe9a0
+layer star s2 cx=520 cy=90 outer=12 inner=0.5 points=5 fill=#fff6d5
+layer star s3 cx=200 cy=260 outer=11 inner=0.5 points=5 fill=#f9d76e
+layer star s4 cx=600 cy=300 outer=10 inner=0.5 points=5 fill=#ffe9a0
+layer star s5 cx=900 cy=320 outer=12 inner=0.5 points=5 fill=#fdf0c0
+layer star s6 cx=1130 cy=280 outer=9 inner=0.5 points=5 fill=#ffe9a0
+layer star s7 cx=330 cy=420 outer=8 inner=0.5 points=5 fill=#fdf0c0
+# chuyển động — sao xoay, lấp lánh, trăng rung nhẹ, cửa sổ ấm lên
+wp venus.rot 0 0 linear
+wp venus.rot 8 360 linear
+wp moon.cy 0 140 ease 2 2
+wp moon.cy 4 132 ease 2 2
+wp moon.cy 8 140 ease 2 2
+wp s1.outer 0 16 ease 2 2
+wp s1.outer 2 24 ease 2 2
+wp s1.outer 4 16 ease 2 2
+wp s1.outer 6 24 ease 2 2
+wp s1.outer 8 16 ease 2 2
+wp s2.rot 0 0 linear
+wp s2.rot 8 -360 linear
+wp s3.outer 0 11 ease 2 2
+wp s3.outer 3 17 ease 2 2
+wp s3.outer 6 11 ease 2 2
+wp window1.fill 0.5 #ff9f43 ease 2 2
+wp window1.fill 2 #ffd166 ease 2 2
+wp window2.fill 1.5 #ffe066 ease 2 2
+wp window2.fill 3.5 #ffd166 ease 2 2
+wp window3.fill 2.5 #f5a623 ease 2 2
+wp window3.fill 4.5 #ffd166 ease 2 2
+layer text title x=640 y=60 size=34 fill=#dfe7f5 "Đêm đầy sao — synfig-rs"

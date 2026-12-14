@@ -1,0 +1,10 @@
+[package]
+name = "synfig-ai"
+description = "Lớp AI của synfig-rs: sinh cảnh hoạt hình từ ngôn ngữ tự nhiên (Ollama + fallback rule-based)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+synfig-core = { path = "../synfig-core" }

@@ -1,0 +1,15 @@
+[package]
+name = "synfig-cli"
+description = "CLI của synfig-rs: dựng và render cảnh hoạt hình từ DSL hoặc mô tả AI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "synfig-cli"
+path = "src/main.rs"
+
+[dependencies]
+synfig-core = { path = "../synfig-core" }
+synfig-ai = { path = "../synfig-ai" }

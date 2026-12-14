@@ -1,0 +1,13 @@
+synfig-rs — bản Rust lấy cảm hứng từ Synfig Studio, tích hợp AI
+Copyright (C) 2026 synfig-rs contributors
+
+Dự án này được cấp phép theo GNU GENERAL PUBLIC LICENSE Version 3
+(GPL-3.0-only). SPDX-License-Identifier: GPL-3.0-only
+
+Bản văn bản đầy đủ của giấy phép:
+  https://www.gnu.org/licenses/gpl-3.0.txt
+
+GHI CHÚ: trước khi phân phối rộng rãi (ví dụ: push lên GitHub public),
+hãy thay nội dung file này bằng toàn văn GPL-3.0 chính thức (tải từ
+liên kết trên). Lựa chọn GPL-3.0 để tương thích với giấy phép của
+Synfig Studio (GPL-3.0) — dự án nguồn cảm hứng của synfig-rs.

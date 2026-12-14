@@ -1,0 +1,16 @@
+# Quả bóng nảy — demo waypoint ease (Synfig-style tweening)
+canvas 640 480
+fps 60
+duration 3
+bg gradient #dff1ff #ffffff 0
+layer rect ground x=0 y=440 w=640 h=40 fill=#8b5a2b
+layer circle ball cx=320 cy=120 r=36 fill=#e74c3c
+# rơi nhanh dần (ease 1 2), nảy chậm dần (ease 2 1)
+wp ball.cy 0 120 ease 1 2
+wp ball.cy 0.45 400 ease 2 1
+wp ball.cy 0.9 120 ease 1 2
+wp ball.cy 1.35 400 ease 2 1
+wp ball.cy 1.8 120 ease 1 2
+wp ball.cy 2.25 400 ease 2 1
+wp ball.cy 3 300 ease 2 2
+layer text title x=320 y=60 size=26 fill=#222222 "bouncing ball — ease(1,2) / ease(2,1)"

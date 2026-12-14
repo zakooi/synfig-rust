@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/synfig-core",
+    "crates/synfig-ai",
+    "crates/synfig-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+authors = ["synfig-rs contributors"]
+
+[profile.release]
+opt-level = 3

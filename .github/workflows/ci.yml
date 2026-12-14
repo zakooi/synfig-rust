@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Test toàn bộ workspace
+        run: cargo test --workspace
+
+      - name: Build release
+        run: cargo build --release --workspace
+
+      - name: Render demo (giảm tải — chạy trên cloud, không cần build ở máy)
+        run: |
+          mkdir -p demo/starry demo/bounce demo/ai
+          ./target/release/synfig-cli render examples/starry-night.synfi --out demo/starry --html
+          ./target/release/synfig-cli render examples/bouncing.synfi --out demo/bounce --html
+          ./target/release/synfig-cli ai "đêm đầy sao với 7 ngôi sao lấp lánh và mặt trăng" --out demo/ai --no-llm
+
+      - name: Upload khung hình demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-svg-frames
+          path: demo/
