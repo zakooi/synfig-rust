@@ -20,8 +20,12 @@ jobs:
         id: test
         shell: bash
         run: |
+          set +e
+          set +o pipefail
           cargo test --workspace 2>&1 | tee ci-errors.log
-          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          code=${PIPESTATUS[0]}
+          echo "exit=${code}" >> "$GITHUB_OUTPUT"
+          echo "cargo_exit=${code}"
 
       - name: Đẩy log lỗi về repo nếu compile thất bại
         if: steps.test.outputs.exit != '0'
