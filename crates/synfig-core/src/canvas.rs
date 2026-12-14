@@ -313,9 +313,10 @@ mod tests {
     fn frame_count_and_times() {
         let c = Canvas::new(100, 100, 10.0, 1.0);
         let times = c.frame_times();
-        assert_eq!(times.len(), 11); // 0.0, 0.1, ..., 1.0
+        // 10 fps trong 1 giây = 10 frame: t = 0.0, 0.1, ..., 0.9
+        assert_eq!(times.len(), 10);
         assert_eq!(times[0], 0.0);
-        assert!((times[10] - 1.0).abs() < 1e-9);
+        assert!((times[9] - 0.9).abs() < 1e-9);
     }
 
     #[test]

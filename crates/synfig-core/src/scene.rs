@@ -105,10 +105,12 @@ pub fn parse(src: &str) -> Result<Scene, String> {
         let cmd = tok[0].as_str();
         match cmd {
             "canvas" => {
-                width = arg(&tok, 1, "chiều rộng")?
+                width = arg(&tok, 1, "chiều rộng")
+                    .map_err(|e| err(e))?
                     .parse::<u32>()
                     .map_err(|_| err("chiều rộng không hợp lệ".into()))?;
-                height = arg(&tok, 2, "chiều cao")?
+                height = arg(&tok, 2, "chiều cao")
+                    .map_err(|e| err(e))?
                     .parse::<u32>()
                     .map_err(|_| err("chiều cao không hợp lệ".into()))?;
             }
@@ -118,8 +120,8 @@ pub fn parse(src: &str) -> Result<Scene, String> {
                 if tok.get(1).map(|s| s.as_str()) != Some("gradient") {
                     return Err(err("cú pháp: bg gradient <màu1> <màu2> [góc]".into()));
                 }
-                let c1 = Color::parse(arg(&tok, 2, "màu 1")?).map_err(|e| err(e))?;
-                let c2 = Color::parse(arg(&tok, 3, "màu 2")?).map_err(|e| err(e))?;
+                let c1 = Color::parse(arg(&tok, 2, "màu 1").map_err(|e| err(e))?).map_err(|e| err(e))?;
+                let c2 = Color::parse(arg(&tok, 3, "màu 2").map_err(|e| err(e))?).map_err(|e| err(e))?;
                 let angle = match tok.get(4) {
                     Some(s) => s.parse::<f64>().map_err(|_| err("góc không hợp lệ".into()))?,
                     None => 0.0,
@@ -137,8 +139,8 @@ pub fn parse(src: &str) -> Result<Scene, String> {
                 );
             }
             "layer" => {
-                let kind = arg(&tok, 1, "loại layer")?.clone();
-                let name = arg(&tok, 2, "tên layer")?.clone();
+                let kind = arg(&tok, 1, "loại layer").map_err(|e| err(e))?.clone();
+                let name = arg(&tok, 2, "tên layer").map_err(|e| err(e))?.clone();
                 let mut attrs: Vec<(String, String)> = Vec::new();
                 let mut positional: Vec<String> = Vec::new();
                 for t in &tok[3..] {
@@ -234,12 +236,12 @@ pub fn parse(src: &str) -> Result<Scene, String> {
                 layers.push(layer);
             }
             "wp" | "param" => {
-                let target = arg(&tok, 1, "đích layer.param")?;
+                let target = arg(&tok, 1, "đích layer.param").map_err(|e| err(e))?;
                 let (lname, pname) = target
                     .split_once('.')
                     .ok_or_else(|| err(format!("đích phải dạng layer.param: '{target}'")))?;
                 let t = num(&tok, 2, "thời điểm").map_err(|e| err(e))?;
-                let vtok = arg(&tok, 3, "giá trị")?;
+                let vtok = arg(&tok, 3, "giá trị").map_err(|e| err(e))?;
                 let interp = match tok.get(4).map(|s| s.as_str()) {
                     Some("clamped") => Interpolation::Clamped,
                     Some("constant") => Interpolation::Constant,
