@@ -217,7 +217,7 @@ impl Color {
         } else {
             hex.to_string()
         };
-        if hex.len() != 6 {
+        if hex.len() != 6 || !hex.is_ascii() {
             return Err(format!("màu phải dạng #rrggbb hoặc #rgb: {s}"));
         }
         let r = u8::from_str_radix(&hex[0..2], 16).map_err(|_| format!("màu không hợp lệ: {s}"))?;

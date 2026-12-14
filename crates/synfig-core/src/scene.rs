@@ -19,9 +19,10 @@
 
 use crate::canvas::{fmt_num, Canvas};
 use crate::layer::{Layer, ParamValue};
-use crate::value::{Animated, Color, Interpolation, Point, Time, Waypoint};
+use crate::value::{Animated, Color, Interpolation, Point, Time};
 use std::fmt::Write as _;
 
+#[derive(Debug, Clone)]
 pub struct Scene {
     pub canvas: Canvas,
 }
@@ -97,6 +98,9 @@ pub fn parse(src: &str) -> Result<Scene, String> {
             continue;
         }
         let tok = tokenize(line);
+        if tok.is_empty() {
+            continue;
+        }
         let err = |m: String| format!("dòng {}: {}", idx + 1, m);
         let cmd = tok[0].as_str();
         match cmd {

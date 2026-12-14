@@ -202,7 +202,6 @@ pub fn generate(prompt: &str, spec: &Spec) -> (String, Vec<String>) {
             "layer circle sun cx={} cy={} r={} fill=#f7a81b\n",
             f(sx), f(sy), f(sr)
         ));
-        dsl.push_str(&format!("wp sun.outer 0 {} linear\n", f(sr)));
         object_count += 1;
     }
 
@@ -267,7 +266,8 @@ pub fn generate(prompt: &str, spec: &Spec) -> (String, Vec<String>) {
             let x = w * (0.1 + rng() * 0.8);
             let y = h * (0.15 + rng() * 0.4);
             let size = h * (0.03 + rng() * 0.06);
-            if rng() < 0.5 {
+            let is_circle = rng() < 0.5;
+            if is_circle {
                 dsl.push_str(&format!(
                     "layer circle {} cx={} cy={} r={} fill={}\n",
                     name, f(x), f(y), f(size), color
@@ -278,15 +278,17 @@ pub fn generate(prompt: &str, spec: &Spec) -> (String, Vec<String>) {
                     name, f(x), f(y), f(size), f(size), f(rng() * 45.0), color
                 ));
             }
+            let y_param = if is_circle { "cy" } else { "y" };
             if falls {
-                dsl.push_str(&format!("wp {}.y 0 {} linear\n", name, f(y)));
-                dsl.push_str(&format!("wp {}.y {} {} linear\n", name, f(d), f(h + size)));
+                dsl.push_str(&format!("wp {}.{} 0 {} linear\n", name, y_param, f(y)));
+                dsl.push_str(&format!("wp {}.{} {} {} linear\n", name, y_param, f(d), f(h + size)));
             } else if bounces {
                 for (k, t) in [(0.0, 0.0), (d / 3.0, 1.0), (2.0 * d / 3.0, 2.0), (d, 3.0)] {
-                    let bounce_y = y - (h * 0.3) * (k * std::f64::consts::PI).sin().abs();
+                    let bounce_y = y - (h * 0.3) * (k * std::f64::consts::FRAC_PI_2).sin().abs();
                     dsl.push_str(&format!(
-                        "wp {}.y {} {} {}\n",
+                        "wp {}.{} {} {} {}\n",
                         name,
+                        y_param,
                         f(t),
                         f(bounce_y),
                         if k == 0.0 { "linear" } else { "ease 1 2" }
