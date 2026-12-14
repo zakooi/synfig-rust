@@ -1,44 +1,61 @@
 [1m[92m   Compiling[0m synfig-core v0.1.0 (/home/runner/work/synfig-rust/synfig-rust/crates/synfig-core)
 [1m[92m   Compiling[0m synfig-ai v0.1.0 (/home/runner/work/synfig-rust/synfig-rust/crates/synfig-ai)
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-  [1m[94m--> [0mcrates/synfig-ai/src/ollama.rs:42:48
-   [1m[94m|[0m
-[1m[94m42[0m [1m[94m|[0m         let mut s = TcpStream::connect_timeout((host.as_str(), port), Duration::from_secs(10))
-   [1m[94m|[0m                     [1m[94m--------------------------[0m [1m[91m^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `&SocketAddr`, found `(&str, u16)`[0m
-   [1m[94m|[0m                     [1m[94m|[0m
-   [1m[94m|[0m                     [1m[94marguments to this function are incorrect[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: expected reference `[1m[35m&[0m[1m[35mstd::net::SocketAddr[0m`
-                  found tuple `[1m[35m(&str, u16)[0m`
-[1m[92mnote[0m: associated function defined here
-  [1m[94m--> [0m/rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/net/tcp.rs:185:11
+[1m[92m   Compiling[0m synfig-cli v0.1.0 (/home/runner/work/synfig-rust/synfig-rust/crates/synfig-cli)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 7.03s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/synfig-ai/3f2143beb8042eb1/out/synfig_ai-3f2143beb8042eb1)
 
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:158:23
-    [1m[94m|[0m
-[1m[94m158[0m [1m[94m|[0m                 waves(*y0, "#4aa3b0")
-    [1m[94m|[0m                 [1m[94m-----[0m [1m[91m^^^[0m [1m[91mexpected `f64`, found `({float}, f64)`[0m
-    [1m[94m|[0m                 [1m[94m|[0m
-    [1m[94m|[0m                 [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected type `[1m[35mf64[0m`
-              found tuple `[1m[35m({float}, f64)[0m`
-[1m[92mnote[0m: closure parameter defined here
-   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:140:22
-    [1m[94m|[0m
-[1m[94m140[0m [1m[94m|[0m         let waves = |y0: f64, color: &str| -> String {
-    [1m[94m|[0m                      [1m[92m^^^^^^^[0m
+running 8 tests
+test ollama::tests::json_escape ... ok
+test ollama::tests::extract_response ... ok
+test ollama::tests::parse_url_ok ... ok
+test planner::tests::extract_dsl_from_code_block ... ok
+test planner::tests::rules_backend_works_offline ... ok
+test rules::tests::color_and_number_detection ... ok
+test rules::tests::deterministic ... ok
+test rules::tests::dsl_always_parses ... ok
 
-[1m[91merror[E0369][0m[1m: cannot add `f64` to `&({float}, f64)`[0m
-   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:165:32
-    [1m[94m|[0m
-[1m[94m165[0m [1m[94m|[0m                     let y = y0 + ((x * 0.02) + phase).sin() * 6.0;
-    [1m[94m|[0m                             [1m[94m--[0m [1m[91m^[0m [1m[94m--------------------------------[0m [1m[94mf64[0m
-    [1m[94m|[0m                             [1m[94m|[0m
-    [1m[94m|[0m                             [1m[94m&({float}, f64)[0m
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-[1mSome errors have detailed explanations: E0308, E0369.[0m
-[1mFor more information about an error, try `rustc --explain E0308`.[0m
-[1m[91merror[0m: could not compile `synfig-ai` (lib) due to 3 previous errors
-[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
-[1m[91merror[0m: could not compile `synfig-ai` (lib test) due to 3 previous errors
+[1m[92m     Running[0m unittests src/main.rs (target/debug/build/synfig-cli/d58b003d0123cb3c/out/synfig_cli-d58b003d0123cb3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/synfig-core/fb248aecbd8fb957/out/synfig_core-fb248aecbd8fb957)
+
+running 10 tests
+test canvas::tests::frame_count_and_times ... FAILED
+test layer::tests::apply_waypoint_to_circle ... ok
+test canvas::tests::svg_contains_layer ... ok
+test value::tests::clamped_holds_previous ... ok
+test value::tests::color_parse_and_lerp ... ok
+test scene::tests::errors_have_line_numbers ... FAILED
+test scene::tests::parse_and_roundtrip ... ok
+test value::tests::constant_holds_next ... ok
+test value::tests::ease_endpoints ... ok
+test value::tests::linear_interpolation ... ok
+
+failures:
+
+---- canvas::tests::frame_count_and_times stdout ----
+
+thread 'canvas::tests::frame_count_and_times' (2428) panicked at crates/synfig-core/src/canvas.rs:316:9:
+assertion `left == right` failed
+  left: 10
+ right: 11
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scene::tests::errors_have_line_numbers stdout ----
+
+thread 'scene::tests::errors_have_line_numbers' (2431) panicked at crates/synfig-core/src/scene.rs:537:9:
+thiếu tên layer
+
+
+failures:
+    canvas::tests::frame_count_and_times
+    scene::tests::errors_have_line_numbers
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[91merror[0m: test failed, to rerun pass `-p synfig-core --lib`
