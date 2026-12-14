@@ -1,0 +1,44 @@
+[1m[92m   Compiling[0m synfig-core v0.1.0 (/home/runner/work/synfig-rust/synfig-rust/crates/synfig-core)
+[1m[92m   Compiling[0m synfig-ai v0.1.0 (/home/runner/work/synfig-rust/synfig-rust/crates/synfig-ai)
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+  [1m[94m--> [0mcrates/synfig-ai/src/ollama.rs:42:48
+   [1m[94m|[0m
+[1m[94m42[0m [1m[94m|[0m         let mut s = TcpStream::connect_timeout((host.as_str(), port), Duration::from_secs(10))
+   [1m[94m|[0m                     [1m[94m--------------------------[0m [1m[91m^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `&SocketAddr`, found `(&str, u16)`[0m
+   [1m[94m|[0m                     [1m[94m|[0m
+   [1m[94m|[0m                     [1m[94marguments to this function are incorrect[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: expected reference `[1m[35m&[0m[1m[35mstd::net::SocketAddr[0m`
+                  found tuple `[1m[35m(&str, u16)[0m`
+[1m[92mnote[0m: associated function defined here
+  [1m[94m--> [0m/rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/net/tcp.rs:185:11
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:158:23
+    [1m[94m|[0m
+[1m[94m158[0m [1m[94m|[0m                 waves(*y0, "#4aa3b0")
+    [1m[94m|[0m                 [1m[94m-----[0m [1m[91m^^^[0m [1m[91mexpected `f64`, found `({float}, f64)`[0m
+    [1m[94m|[0m                 [1m[94m|[0m
+    [1m[94m|[0m                 [1m[94marguments to this function are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected type `[1m[35mf64[0m`
+              found tuple `[1m[35m({float}, f64)[0m`
+[1m[92mnote[0m: closure parameter defined here
+   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:140:22
+    [1m[94m|[0m
+[1m[94m140[0m [1m[94m|[0m         let waves = |y0: f64, color: &str| -> String {
+    [1m[94m|[0m                      [1m[92m^^^^^^^[0m
+
+[1m[91merror[E0369][0m[1m: cannot add `f64` to `&({float}, f64)`[0m
+   [1m[94m--> [0mcrates/synfig-ai/src/rules.rs:165:32
+    [1m[94m|[0m
+[1m[94m165[0m [1m[94m|[0m                     let y = y0 + ((x * 0.02) + phase).sin() * 6.0;
+    [1m[94m|[0m                             [1m[94m--[0m [1m[91m^[0m [1m[94m--------------------------------[0m [1m[94mf64[0m
+    [1m[94m|[0m                             [1m[94m|[0m
+    [1m[94m|[0m                             [1m[94m&({float}, f64)[0m
+
+[1mSome errors have detailed explanations: E0308, E0369.[0m
+[1mFor more information about an error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `synfig-ai` (lib) due to 3 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[1m[91merror[0m: could not compile `synfig-ai` (lib test) due to 3 previous errors
